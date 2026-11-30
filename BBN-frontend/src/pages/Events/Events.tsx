@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import {
   Calendar,
   MapPin,
-  Users,
+  Clock,
   Search,
   ArrowUpRight,
   Sparkles,
@@ -18,58 +18,34 @@ interface EventItem {
   date: string;
   time: string;
   venue: string;
-  seats: string;
+  image: string;
   summary: string;
 }
 
 const EVENTS_LIST: EventItem[] = [
   {
-    id: "full-stack-cloud-lab",
-    title: "Full-Stack & Cloud Hands-On Lab",
-    wing: "Technology",
-    category: "Workshop",
-    date: "Dec 08, 2026",
-    time: "04:30 PM IST",
-    venue: "Seminar Hall B",
-    seats: "64 / 80 registered",
-    summary:
-      "Build and deploy REST APIs and React views with live debugging, Git workflows, and cloud hosting walkthroughs.",
-  },
-  {
-    id: "ui-brand-sprint",
-    title: "BBN Visual Identity & UI Sprint",
-    wing: "Designing",
-    category: "Workshop",
-    date: "Dec 12, 2026",
-    time: "02:00 PM IST",
-    venue: "Design Studio 1",
-    seats: "28 / 40 registered",
-    summary:
-      "Design clean component cards, posters, and cohesive brand kits with live feedback from peers.",
-  },
-  {
-    id: "campus-storytellers-reel",
-    title: "Campus Creator & Reels Bootcamp",
-    wing: "Social & Digital Media",
+    id: "iot-security-edge",
+    title: "Can Your IoT Device be Trusted? Security at the Edge",
+    wing: "SAMYAK · KL CSE × FOCUS × BBN",
     category: "Session",
-    date: "Dec 15, 2026",
-    time: "05:00 PM IST",
-    venue: "Media Lab",
-    seats: "42 / 50 registered",
+    date: "30-10-2026",
+    time: "9:30AM - 12:30PM",
+    venue: "R307A",
+    image: "/images/event-iot-security.jpeg",
     summary:
-      "Learn framing, pacing, short-form editing, and campaign rollouts for community events.",
+      "Connected devices. Hidden risks. How secure is your IoT?",
   },
   {
-    id: "outreach-event-ops",
-    title: "Event Operations & Outreach Playbook",
-    wing: "Event Management",
+    id: "smash-karts",
+    title: "SMASH KARTS",
+    wing: "SAMYAK · KL CSE × FOCUS × BBN",
     category: "Campaign",
-    date: "Dec 18, 2026",
-    time: "03:30 PM IST",
-    venue: "Auditorium Mini Hall",
-    seats: "35 / 60 registered",
+    date: "30 OCTOBER 2026",
+    time: "1:30PM - 3:30PM",
+    venue: "R302B",
+    image: "/images/event-smash-karts.jpeg",
     summary:
-      "Coordinate run-of-show timelines, speaker outreach, and smooth on-ground execution across wings.",
+      "Game On. Rivalries Begin.",
   },
 ];
 
@@ -106,8 +82,7 @@ function Events() {
             <span>Show up for every session.</span>
           </h1>
           <p>
-            Workshops, design sprints, media bootcamps, and community meetups
-            hosted across BBN wings.
+            Featured SAMYAK 2026 events hosted across Broad Band Networks.
           </p>
         </div>
       </section>
@@ -150,6 +125,10 @@ function Events() {
             <div className="bbn-events-grid">
               {filteredEvents.map((ev) => (
                 <article key={ev.id} className="bbn-event-card">
+                  <div className="bbn-event-poster">
+                    <img src={ev.image} alt={ev.title} />
+                  </div>
+
                   <div className="bbn-event-card-top">
                     <span className="bbn-event-wing">{ev.wing}</span>
                     <span className="bbn-event-cat">{ev.category}</span>
@@ -161,15 +140,15 @@ function Events() {
                   <div className="bbn-event-meta">
                     <span>
                       <Calendar size={15} />
-                      {ev.date} · {ev.time}
+                      {ev.date}
+                    </span>
+                    <span>
+                      <Clock size={15} />
+                      {ev.time}
                     </span>
                     <span>
                       <MapPin size={15} />
                       {ev.venue}
-                    </span>
-                    <span>
-                      <Users size={15} />
-                      {ev.seats}
                     </span>
                   </div>
 

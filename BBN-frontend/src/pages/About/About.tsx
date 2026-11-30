@@ -78,9 +78,11 @@ function About() {
       {/* LEFT BRAND PANEL */}
       <aside className="about-brand">
         <Link to="/" className="about-brand-logo">
-          <div className="about-logo-icon">BB</div>
+          <div className="about-logo-icon">
+            <img src="/images/bbn-logo.png" alt="Broad Band Networks logo" />
+          </div>
           <div className="about-logo-text">
-            <strong>Broad Band</strong>
+            <strong>BroadBand</strong>
             <span>NETWORKS</span>
           </div>
         </Link>

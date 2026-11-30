@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import type { ReactNode } from "react";
 import {
   LayoutDashboard,
@@ -8,6 +8,7 @@ import {
   FileText,
   AlertCircle,
   Settings,
+  LogOut,
 } from "lucide-react";
 
 interface SidebarItem {
@@ -28,53 +29,66 @@ const defaultItems: SidebarItem[] = [
   },
   {
     label: "Events",
-    path: "/events",
+    path: "/dashboard/events",
     icon: <CalendarDays size={18} />,
   },
   {
     label: "Projects",
-    path: "/projects",
+    path: "/dashboard/projects",
     icon: <FolderKanban size={18} />,
   },
   {
     label: "Reports",
-    path: "/reports",
+    path: "/dashboard/reports",
     icon: <FileText size={18} />,
   },
   {
     label: "Issues",
-    path: "/issues",
+    path: "/dashboard/issues",
     icon: <AlertCircle size={18} />,
   },
   {
     label: "Members",
-    path: "/members",
+    path: "/dashboard/members",
     icon: <Users size={18} />,
   },
   {
     label: "Settings",
-    path: "/settings",
+    path: "/dashboard/settings",
     icon: <Settings size={18} />,
   },
 ];
 
 function Sidebar({ items = defaultItems }: SidebarProps) {
+  const navigate = useNavigate();
+  const role = (localStorage.getItem("role") || "MEMBER").toUpperCase();
+
+  const handleLogout = () => {
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("username");
+    localStorage.removeItem("role");
+    navigate("/login", { replace: true });
+  };
+
   return (
     <aside className="bbn-sidebar">
       <div className="bbn-sidebar-header">
-        <div className="bbn-sidebar-logo">BB</div>
+        <Link to="/" className="bbn-sidebar-logo">
+          <img src="/images/bbn-logo.png" alt="Broad Band Networks logo" />
+        </Link>
 
         <div>
           <strong>BBN</strong>
-          <span>Workspace</span>
+          <span>{role}</span>
         </div>
       </div>
 
-      <nav className="bbn-sidebar-nav">
+      <nav className="bbn-sidebar-nav" aria-label="Workspace navigation">
         {items.map((item) => (
           <NavLink
             key={item.path}
             to={item.path}
+            end={item.path === "/dashboard"}
             className={({ isActive }) =>
               `bbn-sidebar-link ${isActive ? "active" : ""}`
             }
@@ -84,6 +98,17 @@ function Sidebar({ items = defaultItems }: SidebarProps) {
           </NavLink>
         ))}
       </nav>
+
+      <div className="bbn-sidebar-footer">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="bbn-sidebar-link bbn-logout-btn"
+        >
+          <LogOut size={18} />
+          <span>Logout</span>
+        </button>
+      </div>
     </aside>
   );
 }

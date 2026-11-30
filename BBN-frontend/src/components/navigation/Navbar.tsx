@@ -1,11 +1,5 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-<<<<<<< HEAD
-import Button from "../common/Button";
-
-function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-=======
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import Button from "../common/Button";
 
@@ -33,37 +27,18 @@ function Navbar() {
     closeMenu();
     navigate("/register");
   };
->>>>>>> ff0bc98 (updated pages and registration login)
 
   return (
     <header className="bbn-navbar">
       <div className="bbn-navbar-container">
-<<<<<<< HEAD
-
-        {/* Logo */}
-        <a href="/" className="bbn-logo">
-          <span className="bbn-logo-mark">BB</span>
-
-=======
         <Link to="/" className="bbn-logo" onClick={closeMenu}>
-          <span className="bbn-logo-mark">BB</span>
->>>>>>> ff0bc98 (updated pages and registration login)
+          <span className="bbn-logo-mark">
+            <img src="/images/bbn-logo.png" alt="Broad Band Networks logo" />
+          </span>
           <span className="bbn-logo-text">
             Broad Band
             <span>Networks</span>
           </span>
-<<<<<<< HEAD
-        </a>
-
-        {/* Desktop Navigation */}
-        <nav className="bbn-nav-links">
-          <a href="/">Home</a>
-          <a href="/about">About</a>
-          <a href="/wings">Wings</a>
-          <a href="/events">Events</a>
-          <a href="/projects">Projects</a>
-          <a href="/gallery">Gallery</a>
-=======
         </Link>
 
         {/* Desktop Navigation */}
@@ -78,41 +53,24 @@ function Navbar() {
               {item.label}
             </NavLink>
           ))}
->>>>>>> ff0bc98 (updated pages and registration login)
         </nav>
 
         {/* Desktop Actions */}
         <div className="bbn-nav-actions">
-<<<<<<< HEAD
-          <a href="/login" className="bbn-login-link">
-            Login
-          </a>
-
-          <Button>
-            Join Us
-          </Button>
-=======
           <Link to="/login" className="bbn-login-link">
             Login
           </Link>
 
           <Button onClick={handleJoinClick}>Join Us</Button>
->>>>>>> ff0bc98 (updated pages and registration login)
         </div>
 
         {/* Mobile Menu Button */}
         <button
-<<<<<<< HEAD
-          className="bbn-menu-button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
-=======
           type="button"
           className="bbn-menu-button"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
->>>>>>> ff0bc98 (updated pages and registration login)
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -121,16 +79,6 @@ function Navbar() {
       {/* Mobile Navigation */}
       {menuOpen && (
         <div className="bbn-mobile-menu">
-<<<<<<< HEAD
-          <a href="/">Home</a>
-          <a href="/about">About</a>
-          <a href="/wings">Wings</a>
-          <a href="/events">Events</a>
-          <a href="/projects">Projects</a>
-          <a href="/gallery">Gallery</a>
-          <a href="/login">Login</a>
-          <Button>Join Us</Button>
-=======
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -143,12 +91,11 @@ function Navbar() {
             </NavLink>
           ))}
 
-          <Link to="/login" onClick={closeMenu}>
+          <Link to="/login" className="bbn-login-link" onClick={closeMenu}>
             Login
           </Link>
 
           <Button onClick={handleJoinClick}>Join Us</Button>
->>>>>>> ff0bc98 (updated pages and registration login)
         </div>
       )}
     </header>

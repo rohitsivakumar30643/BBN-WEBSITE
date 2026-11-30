@@ -7,7 +7,7 @@
   border-radius: var(--radius-md);
   padding: 12px 22px;
   font-weight: 600;
-  transition: var(--transition-normal);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), background var(--transition-normal);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -53,7 +53,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: var(--space-lg);
-  transition: var(--transition-normal);
+  transition: transform var(--transition-normal), background var(--transition-normal), border-color var(--transition-normal);
 }
 
 .bbn-card:hover {
@@ -73,6 +73,7 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .bbn-badge-success {
@@ -110,6 +111,7 @@
   backdrop-filter: blur(18px);
 
   border-bottom: 1px solid var(--border);
+  transition: background var(--transition-normal), border-color var(--transition-normal);
 }
 
 .bbn-navbar-container {
@@ -130,11 +132,17 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.bbn-logo:hover {
+  opacity: 0.95;
 }
 
 .bbn-logo-mark {
   width: 38px;
   height: 38px;
+  overflow: hidden;
 
   display: flex;
   align-items: center;
@@ -151,6 +159,21 @@
   color: #ffffff;
   font-size: 13px;
   font-weight: 800;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.bbn-logo:hover .bbn-logo-mark {
+  transform: scale(1.03);
+  box-shadow: 0 0 16px rgba(0, 217, 255, 0.25);
+}
+
+.bbn-logo-mark img,
+.bbn-sidebar-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-normal);
 }
 
 .bbn-logo-text {
@@ -175,16 +198,44 @@
 }
 
 .bbn-nav-links a {
+  position: relative;
   color: var(--text-secondary);
 
   font-size: 14px;
   font-weight: 500;
 
-  transition: var(--transition-fast);
+  transition: color var(--transition-normal), text-shadow var(--transition-normal);
 }
 
 .bbn-nav-links a:hover {
   color: var(--text-primary);
+}
+
+.bbn-nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.75);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition: transform var(--transition-normal), opacity var(--transition-normal);
+}
+
+.bbn-nav-links a.active {
+  color: var(--accent-primary);
+  font-weight: 600;
+  text-shadow: 0 0 14px rgba(0, 217, 255, 0.55);
+}
+
+.bbn-nav-links a.active::after {
+  transform: scaleX(1);
+  opacity: 1;
 }
 
 /* Actions */
@@ -198,6 +249,7 @@
 .bbn-login-link {
   color: var(--text-secondary);
   font-size: 14px;
+  transition: color var(--transition-normal);
 }
 
 .bbn-login-link:hover {
@@ -213,6 +265,7 @@
   border: none;
 
   color: var(--text-primary);
+  transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
 .bbn-mobile-menu {
@@ -240,15 +293,22 @@
 
     background: var(--bg-secondary);
     border-top: 1px solid var(--border);
+    transition: opacity var(--transition-normal), transform var(--transition-normal);
   }
 
   .bbn-mobile-menu a {
     color: var(--text-secondary);
     font-size: 15px;
+    transition: color var(--transition-normal), transform var(--transition-normal);
   }
 
   .bbn-mobile-menu a:hover {
     color: var(--text-primary);
+  }
+
+  .bbn-mobile-menu a.active {
+    color: var(--accent-primary);
+    font-weight: 600;
   }
 
   .bbn-mobile-menu .bbn-button {
@@ -274,6 +334,7 @@
   top: var(--navbar-height);
 
   z-index: 900;
+  transition: transform var(--transition-normal), width var(--transition-normal);
 }
 
 .bbn-sidebar-header {
@@ -289,6 +350,7 @@
 .bbn-sidebar-logo {
   width: 38px;
   height: 38px;
+  overflow: hidden;
 
   display: flex;
   align-items: center;
@@ -304,6 +366,7 @@
 
   color: white;
   font-weight: 800;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
 }
 
 .bbn-sidebar-header strong {
@@ -341,7 +404,7 @@
   font-size: 14px;
   font-weight: 500;
 
-  transition: var(--transition-fast);
+  transition: color var(--transition-normal), background var(--transition-normal), transform var(--transition-fast);
 }
 
 .bbn-sidebar-link:hover {
@@ -362,7 +425,6 @@
   min-height: calc(100vh - var(--navbar-height));
 }
 
-
 /* ================================
    DASHBOARD LAYOUT
 ================================ */
@@ -379,8 +441,8 @@
   padding: 32px;
 
   background: var(--bg-primary);
+  transition: margin-left var(--transition-normal), padding var(--transition-normal);
 }
-
 
 /* ================================
    DASHBOARD RESPONSIVE
@@ -423,7 +485,6 @@
   color: var(--text-secondary);
 }
 
-
 /* ================================
    DASHBOARD GRID
 ================================ */
@@ -443,7 +504,6 @@
   margin: 10px 0 14px;
   font-size: 32px;
 }
-
 
 /* ================================
    RESPONSIVE

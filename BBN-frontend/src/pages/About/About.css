@@ -2,18 +2,19 @@
   min-height: 100vh;
   display: grid;
   grid-template-columns: minmax(300px, 420px) 1fr;
-  background: #f8fafc;
-  color: #0f172a;
+  background: #060711;
+  color: #f8fafc;
 }
 
 .about-brand {
-  background: linear-gradient(160deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
-  color: #ffffff;
+  background: linear-gradient(160deg, #0d1024 0%, #171c3d 55%, #1e2952 100%);
+  color: #f8fafc;
   padding: 2rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 2rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .about-brand-logo {
@@ -28,7 +29,9 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  color: #e0f2fe;
   display: grid;
   place-items: center;
   font-weight: 700;
@@ -43,7 +46,8 @@
 .about-logo-text span {
   font-size: 0.7rem;
   letter-spacing: 0.14em;
-  opacity: 0.85;
+  color: #93c5fd;
+  opacity: 0.9;
 }
 
 .about-eyebrow {
@@ -54,22 +58,25 @@
   letter-spacing: 0.08em;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  color: #bfdbfe;
 }
 
 .about-brand-content h1 {
   margin: 1rem 0 0.75rem;
   font-size: 2rem;
   line-height: 1.2;
+  color: #ffffff;
 }
 
 .about-brand-content h1 span {
-  color: #a5b4fc;
+  color: #60a5fa;
 }
 
 .about-brand-content p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(226, 232, 240, 0.85);
   line-height: 1.6;
 }
 
@@ -85,7 +92,7 @@
 .about-orbit-ring {
   position: absolute;
   border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border: 1px dashed rgba(147, 197, 253, 0.3);
 }
 
 .about-ring-one {
@@ -104,23 +111,26 @@
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: #ffffff;
-  color: #1e1b4b;
+  background: #2563eb;
+  color: #ffffff;
   font-weight: 700;
   display: grid;
   place-items: center;
+  box-shadow: 0 0 24px rgba(37, 99, 235, 0.45);
 }
 
 .about-brand-footer {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  opacity: 0.8;
+  color: #94a3b8;
+  opacity: 0.9;
 }
 
 .about-content-section {
   padding: 2.5rem;
   display: flex;
   justify-content: center;
+  background: #060711;
 }
 
 .about-container {
@@ -135,17 +145,18 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #4f46e5;
+  color: #60a5fa;
 }
 
 .about-header h2 {
   margin: 0.4rem 0 0.5rem;
   font-size: 1.8rem;
+  color: #f8fafc;
 }
 
 .about-header p {
   margin: 0;
-  color: #475569;
+  color: #94a3b8;
   line-height: 1.6;
 }
 
@@ -156,8 +167,8 @@
 }
 
 .about-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
   padding: 1.25rem;
 }
@@ -166,8 +177,9 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: #eef2ff;
-  color: #4338ca;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  color: #93c5fd;
   display: grid;
   place-items: center;
   margin-bottom: 0.75rem;
@@ -176,29 +188,31 @@
 .about-card h3 {
   margin: 0 0 0.4rem;
   font-size: 1.05rem;
+  color: #f8fafc;
 }
 
 .about-card p {
   margin: 0;
   font-size: 0.9rem;
-  color: #475569;
+  color: #cbd5e1;
   line-height: 1.5;
 }
 
 .about-wings-block {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
   padding: 1.5rem;
 }
 
 .about-wings-header h3 {
   margin: 0 0 0.25rem;
+  color: #f8fafc;
 }
 
 .about-wings-header p {
   margin: 0 0 1.25rem;
-  color: #64748b;
+  color: #94a3b8;
   font-size: 0.92rem;
 }
 
@@ -213,24 +227,24 @@
   gap: 0.85rem;
   padding: 0.85rem;
   border-radius: 10px;
-  background: #f8fafc;
+  background: rgba(255, 255, 255, 0.03);
   text-decoration: none;
   color: inherit;
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .about-wing-item:hover {
-  background: #eef2ff;
-  border-color: #c7d2fe;
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(147, 197, 253, 0.35);
 }
 
 .about-wing-badge {
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  background: #e0e7ff;
-  color: #3730a3;
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -239,12 +253,13 @@
 .about-wing-item h4 {
   margin: 0 0 0.2rem;
   font-size: 0.98rem;
+  color: #f8fafc;
 }
 
 .about-wing-item p {
   margin: 0;
   font-size: 0.88rem;
-  color: #475569;
+  color: #cbd5e1;
 }
 
 .about-actions {
@@ -260,31 +275,51 @@
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
   border-radius: 10px;
-  background: #4338ca;
+  background: #2563eb;
   color: #ffffff;
   text-decoration: none;
   font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.about-primary-btn:hover {
+  background: #1d4ed8;
 }
 
 .about-secondary-btn {
   padding: 0.75rem 1.15rem;
   border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f8fafc;
   text-decoration: none;
   font-weight: 500;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.about-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .about-link-btn {
-  color: #475569;
+  color: #93c5fd;
   text-decoration: none;
   font-size: 0.92rem;
+}
+
+.about-link-btn:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 900px) {
   .about-page {
     grid-template-columns: 1fr;
+  }
+
+  .about-brand {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .about-pillars-grid {

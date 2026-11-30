@@ -28,106 +28,60 @@ interface EventDetailData {
 }
 
 const EVENTS_DETAIL_MAP: Record<string, EventDetailData> = {
-  "full-stack-cloud-lab": {
-    id: "full-stack-cloud-lab",
-    title: "Full-Stack & Cloud Hands-On Lab",
-    wing: "Technology",
+  "iot-security-edge": {
+    id: "iot-security-edge",
+    title: "Can Your IoT Device be Trusted? Security at the Edge",
+    wing: "SAMYAK · KL CSE × FOCUS × BBN",
     wingSlug: "technology",
-    category: "Workshop",
-    date: "Dec 08, 2026",
-    time: "04:30 PM IST",
-    duration: "2 hrs",
-    venue: "Seminar Hall B",
-    seatsText: "64 / 80 registered",
+    category: "Session",
+    date: "30-10-2026",
+    time: "9:30AM - 12:30PM",
+    duration: "3 hrs",
+    venue: "R307A",
+    seatsText: "SAMYAK 2026 Session",
     description:
-      "Build and deploy REST APIs and React views with live debugging, Git workflows, and cloud hosting walkthroughs.",
+      "Connected devices. Hidden risks. How secure is your IoT?",
     agenda: [
-      "Project structure, environment config, and local API verification",
-      "Connecting React UI routes and forms to backend endpoints",
-      "Deploying builds and checking logs cleanly",
+      "Edge device attack surfaces and connected hardware risks",
+      "Securing firmware, network traffic, and device authentication",
+      "Practical takeaways for building safer IoT systems",
     ],
     prerequisites: [
-      "Laptop with Node.js / Git or code editor ready",
-      "Basic familiarity with HTML, CSS, or JavaScript/TypeScript",
+      "Interest in IoT, embedded systems, or cybersecurity",
+      "Notebook or device for taking session notes",
       "BBN member or student account for session check-in",
     ],
   },
-  "ui-brand-sprint": {
-    id: "ui-brand-sprint",
-    title: "BBN Visual Identity & UI Sprint",
-    wing: "Designing",
-    wingSlug: "designing",
-    category: "Workshop",
-    date: "Dec 12, 2026",
-    time: "02:00 PM IST",
-    duration: "2 hrs",
-    venue: "Design Studio 1",
-    seatsText: "28 / 40 registered",
-    description:
-      "Design clean component cards, posters, and cohesive brand kits with live feedback from peers.",
-    agenda: [
-      "Typography scale, spacing rhythm, and contrast checks",
-      "Designing reusable cards and event banners",
-      "Live peer critique and asset handoff checklist",
-    ],
-    prerequisites: [
-      "Design tool account (such as Figma) ready on your device",
-      "Willingness to share work-in-progress drafts for feedback",
-    ],
-  },
-  "campus-storytellers-reel": {
-    id: "campus-storytellers-reel",
-    title: "Campus Creator & Reels Bootcamp",
-    wing: "Social & Digital Media",
-    wingSlug: "social-digital-media",
-    category: "Session",
-    date: "Dec 15, 2026",
-    time: "05:00 PM IST",
-    duration: "90 min",
-    venue: "Media Lab",
-    seatsText: "42 / 50 registered",
-    description:
-      "Learn framing, pacing, short-form editing, and campaign rollouts for community events.",
-    agenda: [
-      "Hook structure, shot framing, and clean audio capture",
-      "Pacing cuts, captions, and export settings for short reels",
-      "Coordinating launch timelines with BBN wings",
-    ],
-    prerequisites: [
-      "Smartphone or camera with storage space free",
-      "Mobile or desktop video editor installed",
-    ],
-  },
-  "outreach-event-ops": {
-    id: "outreach-event-ops",
-    title: "Event Operations & Outreach Playbook",
-    wing: "Event Management",
+  "smash-karts": {
+    id: "smash-karts",
+    title: "SMASH KARTS",
+    wing: "SAMYAK · KL CSE × FOCUS × BBN",
     wingSlug: "event-management",
     category: "Campaign",
-    date: "Dec 18, 2026",
-    time: "03:30 PM IST",
-    duration: "90 min",
-    venue: "Auditorium Mini Hall",
-    seatsText: "35 / 60 registered",
+    date: "30 OCTOBER 2026",
+    time: "1:30PM - 3:30PM",
+    duration: "2 hrs",
+    venue: "R302B",
+    seatsText: "SAMYAK 2026 Arena",
     description:
-      "Coordinate run-of-show timelines, speaker outreach, and smooth on-ground execution across wings.",
+      "Game On. Rivalries Begin.",
     agenda: [
-      "Run-of-show checklists, buffers, and role ownership",
-      "Outreach messaging and attendee check-in flow",
-      "Post-event wrap-up and reporting basics",
+      "Match bracket briefing and arena rules walkthrough",
+      "Timed multiplayer rounds and head-to-head matchups",
+      "Final rounds and winner wrap-up",
     ],
     prerequisites: [
-      "Interest in event coordination, planning, or community ops",
-      "No prior event-hosting experience required",
+      "Arrive at R302B before your scheduled heat",
+      "BBN member or student account for check-in",
     ],
   },
 };
 
 function EventDetails() {
   const { id } = useParams();
-  const slug = (id || "full-stack-cloud-lab").toLowerCase();
+  const slug = (id || "iot-security-edge").toLowerCase();
   const eventItem =
-    EVENTS_DETAIL_MAP[slug] || EVENTS_DETAIL_MAP["full-stack-cloud-lab"];
+    EVENTS_DETAIL_MAP[slug] || EVENTS_DETAIL_MAP["iot-security-edge"];
 
   const [rsvpJoined, setRsvpJoined] = useState(false);
 

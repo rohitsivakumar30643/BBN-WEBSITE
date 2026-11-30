@@ -40,3 +40,12 @@ img {
   max-width: 100%;
   display: block;
 }
+
+.bbn-logo-mark img,
+.bbn-sidebar-logo img,
+.login-orbit-core img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}

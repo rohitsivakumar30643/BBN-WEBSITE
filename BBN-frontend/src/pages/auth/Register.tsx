@@ -24,7 +24,8 @@ function Register() {
   const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
-    fullName: "",
+    firstName: "",
+    lastName: "",
     studentId: "",
     email: "",
     phoneNumber: "",
@@ -52,6 +53,13 @@ function Register() {
     event.preventDefault();
     setError("");
 
+    const cleanFirstName = formData.firstName.trim();
+    const cleanLastName = formData.lastName.trim();
+    if (!cleanFirstName || !cleanLastName) {
+      setError("Please enter both first name and last name.");
+      return;
+    }
+
     const cleanPhone = formData.phoneNumber.replace(/\D/g, "");
     if (cleanPhone.length < 10) {
       setError("Please enter a valid 10-digit mobile number.");
@@ -68,17 +76,13 @@ function Register() {
       return;
     }
 
-    const parts = formData.fullName.trim().split(/\s+/).filter(Boolean);
-    const firstName = parts[0] ?? "";
-    const lastName =
-      parts.length > 1 ? parts.slice(1).join(" ") : parts[0] ?? "";
     const cleanId = formData.studentId.trim();
 
     setSubmitting(true);
     try {
       await registerUser({
-        firstName,
-        lastName,
+        firstName: cleanFirstName,
+        lastName: cleanLastName,
         username: cleanId,
         idNo: cleanId,
         email: formData.email.trim(),
@@ -101,7 +105,9 @@ function Register() {
       {/* LEFT BRANDING SECTION */}
       <section className="register-brand">
         <Link to="/" className="register-brand-logo">
-          <div className="register-logo-icon">BB</div>
+          <div className="register-logo-icon">
+            <img src="/images/bbn-logo.png" alt="Broad Band Networks logo" />
+          </div>
 
           <div className="register-logo-text">
             <strong>Broad Band</strong>
@@ -132,7 +138,9 @@ function Register() {
             <div className="register-orbit-ring register-ring-two" />
             <div className="register-orbit-ring register-ring-three" />
 
-            <div className="register-orbit-center">BBN</div>
+            <div className="register-orbit-center">
+              <img src="/images/bbn-logo.png" alt="Broad Band Networks logo" />
+            </div>
           </div>
         </div>
 
@@ -145,7 +153,9 @@ function Register() {
       <section className="register-form-section">
         <div className="register-form-container">
           <div className="register-mobile-logo">
-            <div className="register-logo-icon">BB</div>
+            <div className="register-logo-icon">
+              <img src="/images/bbn-logo.png" alt="Broad Band Networks logo" />
+            </div>
 
             <div className="register-logo-text">
               <strong>Broad Band</strong>
@@ -164,23 +174,44 @@ function Register() {
           </div>
 
           <form onSubmit={handleSubmit} className="register-form">
-            {/* FULL NAME */}
-            <div className="register-field">
-              <label htmlFor="fullName">Full Name</label>
+            {/* FIRST NAME AND LAST NAME */}
+            <div className="register-field-row">
+              <div className="register-field">
+                <label htmlFor="firstName">First Name</label>
 
-              <div className="register-input-wrapper">
-                <UserRound size={18} />
+                <div className="register-input-wrapper">
+                  <UserRound size={18} />
 
-                <input
-                  id="fullName"
-                  name="fullName"
-                  type="text"
-                  placeholder="Enter your full name"
-                  value={formData.fullName}
-                  onChange={handleChange}
-                  autoComplete="name"
-                  required
-                />
+                  <input
+                    id="firstName"
+                    name="firstName"
+                    type="text"
+                    placeholder="Enter first name"
+                    value={formData.firstName}
+                    onChange={handleChange}
+                    autoComplete="given-name"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="register-field">
+                <label htmlFor="lastName">Last Name</label>
+
+                <div className="register-input-wrapper">
+                  <UserRound size={18} />
+
+                  <input
+                    id="lastName"
+                    name="lastName"
+                    type="text"
+                    placeholder="Enter last name"
+                    value={formData.lastName}
+                    onChange={handleChange}
+                    autoComplete="family-name"
+                    required
+                  />
+                </div>
               </div>
             </div>
 

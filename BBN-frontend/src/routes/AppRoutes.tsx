@@ -4,6 +4,8 @@ import PublicLayout from "../layouts/PublicLayout";
 import DashboardLayout from "../layouts/DashboardLayout";
 
 import StudentDashboard from "../pages/student/StudentDashboard";
+import DashboardMembersPage from "../pages/dashboard/DashboardMembersPage";
+import DashboardIssuesPage from "../pages/dashboard/DashboardIssuesPage";
 // Home is currently a JSX module without TypeScript declarations..
 import Home from "../pages/Home/Home";
 // About is currently a TSX/JSX module without TypeScript declarations.
@@ -38,153 +40,59 @@ function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-
         {/* ================= PUBLIC WEBSITE ================= */}
 
         <Route element={<PublicLayout />}>
-
-          <Route
-            path="/"
-            element={<Home />}
-          />
-
-          <Route
-            path="/about"
-            element={<About />}
-          />
-
-          <Route
-            path="/wings"
-            element={<Wings />}
-          />
-
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/wings" element={<Wings />} />
           <Route path="/wings/:wingId" element={<WingDetails />} />
-
-          <Route
-            path="/events"
-            element={<Events />}
-          />
-
-          <Route
-            path="/events/:id"
-            element={<EventDetails />}
-          />
-
-          <Route
-            path="/projects"
-            element={<Projects />}
-          />
-
-          <Route
-            path="/gallery"
-            element={<Placeholder title="Gallery" />}
-          />
-
+          <Route path="/events" element={<Events />} />
+          <Route path="/events/:id" element={<EventDetails />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/gallery" element={<Placeholder title="Gallery" />} />
           <Route path="/login" element={<Login />} />
-
           <Route path="/register" element={<Register />} />
-
         </Route>
 
-
-        {/* ================= STUDENT ================= */}
+        {/* ================= DASHBOARD WORKSPACE ================= */}
 
         <Route element={<DashboardLayout />}>
-
-          <Route
-            path="/dashboard"
-            element={<StudentDashboard />}
-          />
-
-          <Route
-            path="/profile"
-            element={<Placeholder title="Profile" />}
-          />
-
-          <Route
-            path="/issues"
-            element={<Placeholder title="My Issues" />}
-          />
-
-          <Route
-            path="/issues/:id"
-            element={<Placeholder title="Issue Details" />}
-          />
-
+          <Route path="/dashboard" element={<StudentDashboard />} />
+          <Route path="/dashboard/events" element={<Events />} />
+          <Route path="/dashboard/projects" element={<Projects />} />
+          <Route path="/dashboard/reports" element={<Placeholder title="Reports" />} />
+          <Route path="/dashboard/issues" element={<DashboardIssuesPage />} />
+          <Route path="/dashboard/members" element={<DashboardMembersPage />} />
+          <Route path="/dashboard/settings" element={<Placeholder title="Settings" />} />
+          <Route path="/profile" element={<Placeholder title="Profile" />} />
+          <Route path="/issues" element={<DashboardIssuesPage />} />
+          <Route path="/issues/:id" element={<Placeholder title="Issue Details" />} />
         </Route>
-
 
         {/* ================= WING ================= */}
 
         <Route element={<DashboardLayout />}>
-
-          <Route
-            path="/wing"
-            element={<Placeholder title="Wing Dashboard" />}
-          />
-
-          <Route
-            path="/wing/events"
-            element={<Placeholder title="Manage Events" />}
-          />
-
-          <Route
-            path="/wing/events/create"
-            element={<Placeholder title="Create Event" />}
-          />
-
-          <Route
-            path="/wing/reports"
-            element={<Placeholder title="Event Reports" />}
-          />
-
-          <Route
-            path="/wing/resources"
-            element={<Placeholder title="Event Resources" />}
-          />
-
+          <Route path="/wing" element={<Placeholder title="Wing Dashboard" />} />
+          <Route path="/wing/events" element={<Placeholder title="Manage Events" />} />
+          <Route path="/wing/events/create" element={<Placeholder title="Create Event" />} />
+          <Route path="/wing/reports" element={<Placeholder title="Event Reports" />} />
+          <Route path="/wing/resources" element={<Placeholder title="Event Resources" />} />
         </Route>
-
 
         {/* ================= ADMIN ================= */}
 
         <Route element={<DashboardLayout />}>
-
-          <Route
-            path="/admin"
-            element={<Placeholder title="Admin Dashboard" />}
-          />
-
-          <Route
-            path="/admin/users"
-            element={<Placeholder title="User Management" />}
-          />
-
-          <Route
-            path="/admin/wings"
-            element={<Placeholder title="Wing Management" />}
-          />
-
-          <Route
-            path="/admin/events"
-            element={<Placeholder title="Event Management" />}
-          />
-
-          <Route
-            path="/admin/issues"
-            element={<Placeholder title="Issue Management" />}
-          />
-
+          <Route path="/admin" element={<Placeholder title="Admin Dashboard" />} />
+          <Route path="/admin/users" element={<Placeholder title="User Management" />} />
+          <Route path="/admin/wings" element={<Placeholder title="Wing Management" />} />
+          <Route path="/admin/events" element={<Placeholder title="Event Management" />} />
+          <Route path="/admin/issues" element={<Placeholder title="Issue Management" />} />
         </Route>
-
 
         {/* ================= 404 ================= */}
 
-        <Route
-          path="*"
-          element={<Placeholder title="Page Not Found" />}
-        />
-
+        <Route path="*" element={<Placeholder title="Page Not Found" />} />
       </Routes>
     </BrowserRouter>
   );
