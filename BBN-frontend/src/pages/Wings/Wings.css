@@ -1,0 +1,137 @@
+.bbn-wings-section {
+  min-height: 100vh;
+  background: #070618;
+  color: #f8fafc;
+  padding: 4.5rem 2rem 5rem;
+}
+
+.bbn-wings-header {
+  max-width: 1180px;
+  margin: 0 auto 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.bbn-wings-header h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+.bbn-wings-subcopy {
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bbn-wings-subcopy p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.bbn-explore-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #60a5fa;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bbn-explore-all:hover {
+  text-decoration: underline;
+}
+
+.bbn-wings-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.bbn-wing-card {
+  background: #14122b;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 18px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.bbn-wing-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(96, 165, 250, 0.45);
+  background: #191636;
+}
+
+.bbn-wing-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(99, 102, 241, 0.18);
+  color: #818cf8;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.bbn-wing-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #60a5fa;
+}
+
+.bbn-wing-card h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.bbn-wing-desc {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  color: #94a3b8;
+  line-height: 1.55;
+  flex: 1;
+}
+
+.bbn-explore-wing-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #60a5fa;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: auto;
+}
+
+.bbn-explore-wing-link:hover {
+  color: #93c5fd;
+  text-decoration: underline;
+}
+
+@media (max-width: 980px) {
+  .bbn-wings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .bbn-wings-grid {
+    grid-template-columns: 1fr;
+  }
+}
